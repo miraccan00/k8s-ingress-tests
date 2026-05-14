@@ -1,0 +1,30 @@
+# Cilium Helm Chart Values
+# Chart: cilium/cilium
+# Ref: https://artifacthub.io/packages/helm/cilium/cilium
+
+# kube-proxy'yi tamamen devre dışı bırak, eBPF ile değiştir
+kubeProxyReplacement: true
+
+# k8sServiceHost setup.sh tarafından dinamik olarak set edilir
+k8sServicePort: 6443
+
+operator:
+  replicas: 1
+
+# Ingress Controller aktif et
+ingressController:
+  enabled: true
+  # shared: tüm Ingress'ler için tek bir LB servisi
+  # dedicated: her Ingress için ayrı LB servisi
+  loadbalancerMode: shared
+  service:
+    insecureNodePort: 30080
+    secureNodePort: 30443
+
+# Hubble UI (observability)
+hubble:
+  enabled: true
+  relay:
+    enabled: true
+  ui:
+    enabled: true

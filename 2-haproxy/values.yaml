@@ -1,0 +1,34 @@
+# HAProxy Ingress Helm Chart Values
+# Chart: haproxy-ingress/haproxy-ingress
+# Ref: https://artifacthub.io/packages/helm/haproxy-ingress/haproxy-ingress
+
+controller:
+  ingressClass: haproxy
+  ingressClassResource:
+    enabled: true
+    default: false
+
+  service:
+    type: NodePort
+    nodePorts:
+      http: 30080
+      https: 30443
+
+  # HAProxy config
+  config:
+    timeout-connect: "5s"
+    timeout-client: "50s"
+    timeout-server: "50s"
+
+  # Stats endpoint (HAProxy dashboard)
+  stats:
+    enabled: true
+    port: 1936
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi

@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: nginx
+  namespace: demo
+spec:
+  hosts:
+    - nginx.local
+  gateways:
+    - nginx-gateway
+  http:
+    - route:
+        - destination:
+            host: nginx
+            port:
+              number: 80
