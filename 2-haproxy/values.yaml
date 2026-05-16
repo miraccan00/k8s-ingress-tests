@@ -10,9 +10,14 @@ controller:
 
   service:
     type: NodePort
-    nodePorts:
-      http: 30080
-      https: 30443
+    httpPorts:
+      - port: 80
+        targetPort: http
+        nodePort: 30080
+    httpsPorts:
+      - port: 443
+        targetPort: https
+        nodePort: 30443
 
   # HAProxy config
   config:

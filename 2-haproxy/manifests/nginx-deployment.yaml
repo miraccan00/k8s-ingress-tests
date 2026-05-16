@@ -40,9 +40,10 @@ data:
   index.html: |
     <!DOCTYPE html>
     <html>
+    <head><meta charset="UTF-8"></head>
     <body style="font-family: sans-serif; text-align: center; padding: 50px;">
       <h1>HAProxy Ingress Controller</h1>
-      <p>nginx deployment - cluster disından erişim başarılı!</p>
+      <p>nginx deployment - cluster dışından erişim başarılı!</p>
     </body>
     </html>
 ---
